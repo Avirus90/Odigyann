@@ -1,0 +1,2527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ODIGYAN - Learn & Grow</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary: #f59e0b;
+            --success: #10b981;
+            --danger: #ef4444;
+            --dark: #1f2937;
+            --light: #f9fafb;
+            --gray: #6b7280;
+            --border: #e5e7eb;
+            --shadow: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -2px rgba(0,0,0,0.05);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        .navbar {
+            background: white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 0.75rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .logo i {
+            font-size: 2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--primary);
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .logout-btn {
+            padding: 0.5rem 1rem;
+            background: var(--danger);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .login-btn {
+            padding: 0.5rem 1.5rem;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 1rem;
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-top: 70px;
+            padding: 2rem;
+            min-height: calc(100vh - 70px);
+        }
+
+        /* Sections */
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        /* Loading Spinner */
+        .loading-spinner {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 200px;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid var(--border);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Cards */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card-image {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .card-content {
+            padding: 1.5rem;
+        }
+
+        .card-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-description {
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .card-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* Banner Slider */
+        .banner-slider {
+            position: relative;
+            height: 400px;
+            overflow: hidden;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+        }
+
+        .banner-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            padding: 4rem;
+        }
+
+        .banner-slide.active {
+            opacity: 1;
+        }
+
+        .banner-content {
+            max-width: 600px;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .banner-title {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        .banner-subtitle {
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+        }
+
+        .banner-btn {
+            padding: 1rem 2rem;
+            background: var(--secondary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .slider-dots {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.5);
+            cursor: pointer;
+        }
+
+        .dot.active {
+            background: white;
+        }
+
+        /* Section Headers */
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .section-header h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .view-all {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        /* Admin Panel */
+        .admin-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .stat-label {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* Forms */
+        .form-container {
+            max-width: 600px;
+            margin: 2rem auto;
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-input,
+        .form-select,
+        .form-textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: inherit;
+        }
+
+        .form-input:focus,
+        .form-select:focus,
+        .form-textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(99,102,241,0.1);
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+
+        .btn-secondary {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+
+        /* Video Player */
+        .video-container {
+            background: black;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 1rem;
+        }
+
+        video {
+            width: 100%;
+            max-height: 500px;
+        }
+
+        .chapter-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+        }
+
+        .resources-list {
+            background: white;
+            border-radius: 12px;
+            padding: 1rem;
+        }
+
+        .resource-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            border-bottom: 1px solid var(--border);
+            cursor: pointer;
+        }
+
+        .resource-item:hover {
+            background: var(--light);
+        }
+
+        .resource-item i {
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+
+        /* Quiz Engine */
+        .quiz-container {
+            max-width: 800px;
+            margin: 2rem auto;
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+        }
+
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .quiz-timer {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .question-number {
+            color: var(--gray);
+        }
+
+        .question-text {
+            font-size: 1.25rem;
+            font-weight: 500;
+            margin-bottom: 2rem;
+        }
+
+        .options-list {
+            display: grid;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .option-item {
+            padding: 1rem;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .option-item:hover {
+            border-color: var(--primary);
+            background: rgba(99,102,241,0.05);
+        }
+
+        .option-item.selected {
+            border-color: var(--primary);
+            background: rgba(99,102,241,0.1);
+        }
+
+        .option-item.correct {
+            border-color: var(--success);
+            background: rgba(16,185,129,0.1);
+        }
+
+        .option-item.wrong {
+            border-color: var(--danger);
+            background: rgba(239,68,68,0.1);
+        }
+
+        .quiz-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .quiz-navigation {
+            display: flex;
+            gap: 1rem;
+        }
+
+        /* Current Affairs */
+        .current-affairs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .news-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .news-date {
+            background: var(--primary);
+            color: white;
+            padding: 0.5rem 1rem;
+            font-weight: 600;
+        }
+
+        .news-content {
+            padding: 1.5rem;
+        }
+
+        .news-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .news-description {
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .read-more {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        /* Mock Test Cards */
+        .test-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+        }
+
+        .test-meta {
+            display: flex;
+            gap: 1rem;
+            margin: 1rem 0;
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .test-meta i {
+            margin-right: 0.25rem;
+        }
+
+        .start-test-btn {
+            width: 100%;
+            padding: 0.75rem;
+            background: var(--success);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 0.75rem 1rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .banner-slide {
+                padding: 2rem;
+            }
+
+            .banner-title {
+                font-size: 2rem;
+            }
+
+            .chapter-content {
+                grid-template-columns: 1fr;
+            }
+
+            .card-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fas fa-graduation-cap"></i>
+            <span>ODIGYAN</span>
+        </div>
+        <div class="nav-links" id="navLinks">
+            <a href="#" data-section="home" class="active">Home</a>
+            <a href="#" data-section="courses">Courses</a>
+            <a href="#" data-section="current-affairs">Current Affairs</a>
+            <a href="#" data-section="mock-tests">Mock Tests</a>
+            <a href="#" data-section="my-learning" id="myLearningLink">My Learning</a>
+            <a href="#" data-section="admin" id="adminLink" style="display: none;">Admin Panel</a>
+        </div>
+        <div class="user-menu" id="userMenu">
+            <div class="user-avatar" id="userAvatar" style="display: none;">
+                <span id="avatarInitials"></span>
+            </div>
+            <button class="login-btn" id="loginBtn" onclick="handleGoogleLogin()">
+                <i class="fab fa-google"></i> Login with Google
+            </button>
+            <button class="logout-btn" id="logoutBtn" style="display: none;" onclick="handleLogout()">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content" id="mainContent">
+        <!-- Loading State -->
+        <div class="loading-spinner" id="loadingSpinner">
+            <div class="spinner"></div>
+        </div>
+
+        <!-- Home Section -->
+        <section id="homeSection" class="section active">
+            <!-- Banner Slider -->
+            <div class="banner-slider" id="bannerSlider">
+                <!-- Banners will be injected here -->
+            </div>
+
+            <!-- Popular Courses -->
+            <div class="section-header">
+                <h2>Popular Courses</h2>
+                <a href="#" data-section="courses" class="view-all">View All →</a>
+            </div>
+            <div class="card-grid" id="popularCourses">
+                <!-- Courses will be injected here -->
+            </div>
+
+            <!-- Current Affairs Preview -->
+            <div class="section-header" style="margin-top: 2rem;">
+                <h2>Latest Current Affairs</h2>
+                <a href="#" data-section="current-affairs" class="view-all">View All →</a>
+            </div>
+            <div class="current-affairs-grid" id="currentAffairsPreview">
+                <!-- Current affairs will be injected here -->
+            </div>
+
+            <!-- Mock Tests Preview -->
+            <div class="section-header" style="margin-top: 2rem;">
+                <h2>Popular Mock Tests</h2>
+                <a href="#" data-section="mock-tests" class="view-all">View All →</a>
+            </div>
+            <div class="card-grid" id="mockTestsPreview">
+                <!-- Mock tests will be injected here -->
+            </div>
+        </section>
+
+        <!-- Courses Section -->
+        <section id="coursesSection" class="section">
+            <h1 style="margin-bottom: 2rem;">All Courses</h1>
+            <div class="card-grid" id="allCourses">
+                <!-- All courses will be injected here -->
+            </div>
+        </section>
+
+        <!-- Course Detail Section -->
+        <section id="courseDetailSection" class="section">
+            <button class="btn btn-secondary" onclick="showSection('courses')" style="margin-bottom: 1rem;">
+                <i class="fas fa-arrow-left"></i> Back to Courses
+            </button>
+            <div id="courseDetailContent"></div>
+        </section>
+
+        <!-- Subject Detail Section -->
+        <section id="subjectDetailSection" class="section">
+            <button class="btn btn-secondary" onclick="goBack()" style="margin-bottom: 1rem;">
+                <i class="fas fa-arrow-left"></i> Back
+            </button>
+            <div id="subjectDetailContent"></div>
+        </section>
+
+        <!-- Chapter Detail Section -->
+        <section id="chapterDetailSection" class="section">
+            <button class="btn btn-secondary" onclick="goBack()" style="margin-bottom: 1rem;">
+                <i class="fas fa-arrow-left"></i> Back
+            </button>
+            <div class="chapter-content" id="chapterContent">
+                <div>
+                    <h2 id="chapterTitle"></h2>
+                    <div class="video-container" id="videoContainer"></div>
+                </div>
+                <div>
+                    <h3>Resources</h3>
+                    <div class="resources-list" id="resourcesList"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Current Affairs Section -->
+        <section id="currentAffairsSection" class="section">
+            <h1 style="margin-bottom: 2rem;">Current Affairs</h1>
+            <div class="current-affairs-grid" id="allCurrentAffairs">
+                <!-- All current affairs will be injected here -->
+            </div>
+        </section>
+
+        <!-- Mock Tests Section -->
+        <section id="mockTestsSection" class="section">
+            <h1 style="margin-bottom: 2rem;">Mock Tests</h1>
+            <div class="card-grid" id="allMockTests">
+                <!-- All mock tests will be injected here -->
+            </div>
+        </section>
+
+        <!-- Test Detail Section -->
+        <section id="testDetailSection" class="section">
+            <div class="quiz-container" id="quizContainer">
+                <!-- Quiz will be injected here -->
+            </div>
+        </section>
+
+        <!-- My Learning Section -->
+        <section id="myLearningSection" class="section">
+            <h1 style="margin-bottom: 2rem;">My Learning</h1>
+            <div id="enrolledCourses"></div>
+        </section>
+
+        <!-- Admin Section -->
+        <section id="adminSection" class="section">
+            <h1 style="margin-bottom: 2rem;">Admin Dashboard</h1>
+            
+            <!-- Stats -->
+            <div class="admin-stats" id="adminStats">
+                <!-- Stats will be injected here -->
+            </div>
+
+            <!-- Tabs -->
+            <div style="margin-bottom: 2rem;">
+                <button class="btn btn-primary" onclick="showAdminTab('courses')">Courses</button>
+                <button class="btn" onclick="showAdminTab('students')">Students</button>
+                <button class="btn" onclick="showAdminTab('current-affairs')">Current Affairs</button>
+                <button class="btn" onclick="showAdminTab('banners')">Banners</button>
+                <button class="btn" onclick="showAdminTab('tests')">Tests</button>
+            </div>
+
+            <!-- Admin Content -->
+            <div id="adminContent"></div>
+        </section>
+    </main>
+
+    <!-- Firebase SDK -->
+    <script type="module">
+        // Import Firebase SDK
+        import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.0/firebase-app.js';
+        import { 
+            getAuth, 
+            signInWithPopup, 
+            GoogleAuthProvider, 
+            signOut, 
+            onAuthStateChanged 
+        } from 'https://www.gstatic.com/firebasejs/10.7.0/firebase-auth.js';
+        import {
+            getFirestore,
+            collection,
+            addDoc,
+            getDocs,
+            getDoc,
+            doc,
+            updateDoc,
+            deleteDoc,
+            query,
+            where,
+            orderBy,
+            Timestamp,
+            serverTimestamp
+        } from 'https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore.js';
+
+        // Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyAZ-2od9jtJeG3qNTJ-0eMEWyM_7hUuImM",
+            authDomain: "odigyan-52b2d.firebaseapp.com",
+            projectId: "odigyan-52b2d",
+            storageBucket: "odigyan-52b2d.firebasestorage.app",
+            messagingSenderId: "887279212281",
+            appId: "1:887279212281:web:c99fda52938b67a456f428"
+        };
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+        const provider = new GoogleAuthProvider();
+
+        // Admin email
+        const ADMIN_EMAIL = 'bimbadharbaghel0@gmail.com';
+
+        // Make Firebase services globally available
+        window.firebaseApp = app;
+        window.firebaseAuth = auth;
+        window.firebaseDb = db;
+        window.firebaseProvider = provider;
+        window.ADMIN_EMAIL = ADMIN_EMAIL;
+        window.Timestamp = Timestamp;
+        window.serverTimestamp = serverTimestamp;
+
+        // Export for use in other scripts
+        export { auth, db, provider, ADMIN_EMAIL, Timestamp, serverTimestamp };
+    </script>
+
+    <!-- Main Application Script -->
+    <script type="module">
+        import { 
+            auth, 
+            db, 
+            provider, 
+            ADMIN_EMAIL,
+            Timestamp,
+            serverTimestamp 
+        } from './script.js?type=module';
+
+        // Global state
+        let currentUser = null;
+        let isAdmin = false;
+        let currentCourse = null;
+        let currentSubject = null;
+        let currentChapter = null;
+        let currentTest = null;
+        let quizQuestions = [];
+        let currentQuestionIndex = 0;
+        let userAnswers = [];
+        let quizTimer = null;
+        let timeLeft = 0;
+
+        // DOM Elements
+        const loadingSpinner = document.getElementById('loadingSpinner');
+        const navLinks = document.querySelectorAll('[data-section]');
+        const sections = document.querySelectorAll('.section');
+        const loginBtn = document.getElementById('loginBtn');
+        const logoutBtn = document.getElementById('logoutBtn');
+        const userAvatar = document.getElementById('userAvatar');
+        const avatarInitials = document.getElementById('avatarInitials');
+        const adminLink = document.getElementById('adminLink');
+        const myLearningLink = document.getElementById('myLearningLink');
+
+        // Initialize app
+        document.addEventListener('DOMContentLoaded', () => {
+            initApp();
+        });
+
+        // Initialize app with auth state
+        async function initApp() {
+            loadingSpinner.style.display = 'flex';
+            
+            onAuthStateChanged(auth, async (user) => {
+                currentUser = user;
+                isAdmin = user?.email === ADMIN_EMAIL;
+                
+                if (user) {
+                    // Save/update student data
+                    await saveStudentData(user);
+                    
+                    // Update UI for logged in user
+                    loginBtn.style.display = 'none';
+                    logoutBtn.style.display = 'block';
+                    userAvatar.style.display = 'flex';
+                    avatarInitials.textContent = user.displayName ? user.displayName.charAt(0).toUpperCase() : 'U';
+                    
+                    // Show admin link if admin
+                    if (isAdmin) {
+                        adminLink.style.display = 'block';
+                    }
+                    
+                    // Show my learning link
+                    myLearningLink.style.display = 'block';
+                } else {
+                    // Update UI for logged out user
+                    loginBtn.style.display = 'block';
+                    logoutBtn.style.display = 'none';
+                    userAvatar.style.display = 'none';
+                    adminLink.style.display = 'none';
+                    myLearningLink.style.display = 'none';
+                }
+                
+                // Load initial data
+                await loadHomePage();
+                loadingSpinner.style.display = 'none';
+            });
+            
+            // Setup navigation
+            setupNavigation();
+        }
+
+        // Save student data to Firestore
+        async function saveStudentData(user) {
+            try {
+                const studentRef = doc(db, 'students', user.uid);
+                const studentDoc = await getDoc(studentRef);
+                
+                if (!studentDoc.exists()) {
+                    // New student
+                    await setDoc(studentRef, {
+                        name: user.displayName,
+                        email: user.email,
+                        photoURL: user.photoURL,
+                        joinDate: serverTimestamp(),
+                        lastLogin: serverTimestamp(),
+                        enrolledCourses: []
+                    });
+                } else {
+                    // Update last login
+                    await updateDoc(studentRef, {
+                        lastLogin: serverTimestamp()
+                    });
+                }
+            } catch (error) {
+                console.error('Error saving student data:', error);
+            }
+        }
+
+        // Setup navigation
+        function setupNavigation() {
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const sectionId = link.dataset.section;
+                    showSection(sectionId);
+                });
+            });
+        }
+
+        // Show section
+        window.showSection = function(sectionId) {
+            // Update active link
+            navLinks.forEach(link => {
+                if (link.dataset.section === sectionId) {
+                    link.classList.add('active');
+                } else {
+                    link.classList.remove('active');
+                }
+            });
+            
+            // Show section
+            sections.forEach(section => {
+                if (section.id === `${sectionId}Section`) {
+                    section.classList.add('active');
+                } else {
+                    section.classList.remove('active');
+                }
+            });
+            
+            // Load section data
+            switch(sectionId) {
+                case 'home':
+                    loadHomePage();
+                    break;
+                case 'courses':
+                    loadCoursesPage();
+                    break;
+                case 'current-affairs':
+                    loadCurrentAffairsPage();
+                    break;
+                case 'mock-tests':
+                    loadMockTestsPage();
+                    break;
+                case 'my-learning':
+                    loadMyLearningPage();
+                    break;
+                case 'admin':
+                    if (isAdmin) {
+                        loadAdminPage();
+                    }
+                    break;
+            }
+        };
+
+        // Go back function
+        window.goBack = function() {
+            if (currentChapter) {
+                showSection('subjectDetail');
+            } else if (currentSubject) {
+                showSection('courseDetail');
+            } else if (currentCourse) {
+                showSection('courses');
+            }
+        };
+
+        // Google Login
+        window.handleGoogleLogin = async function() {
+            try {
+                const result = await signInWithPopup(auth, provider);
+                console.log('Logged in:', result.user);
+            } catch (error) {
+                console.error('Login error:', error);
+                alert('Login failed: ' + error.message);
+            }
+        };
+
+        // Logout
+        window.handleLogout = async function() {
+            try {
+                await signOut(auth);
+                showSection('home');
+            } catch (error) {
+                console.error('Logout error:', error);
+            }
+        };
+
+        // Load Home Page
+        async function loadHomePage() {
+            try {
+                // Load banners
+                await loadBanners();
+                
+                // Load popular courses
+                await loadPopularCourses();
+                
+                // Load current affairs preview
+                await loadCurrentAffairsPreview();
+                
+                // Load mock tests preview
+                await loadMockTestsPreview();
+            } catch (error) {
+                console.error('Error loading home page:', error);
+            }
+        }
+
+        // Load banners
+        async function loadBanners() {
+            try {
+                const bannersRef = collection(db, 'banners');
+                const q = query(bannersRef, orderBy('order', 'asc'));
+                const querySnapshot = await getDocs(q);
+                
+                const banners = [];
+                querySnapshot.forEach((doc) => {
+                    banners.push({ id: doc.id, ...doc.data() });
+                });
+                
+                renderBanners(banners);
+            } catch (error) {
+                console.error('Error loading banners:', error);
+            }
+        }
+
+        // Render banners
+        function renderBanners(banners) {
+            const slider = document.getElementById('bannerSlider');
+            if (!banners.length) {
+                slider.innerHTML = '<div style="text-align: center; padding: 2rem;">No banners available</div>';
+                return;
+            }
+            
+            let html = '';
+            banners.forEach((banner, index) => {
+                html += `
+                    <div class="banner-slide ${index === 0 ? 'active' : ''}" style="background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('${banner.imageUrl}');">
+                        <div class="banner-content">
+                            <h2 class="banner-title">${banner.title}</h2>
+                            <p class="banner-subtitle">${banner.subtitle || ''}</p>
+                            ${banner.buttonText ? `<button class="banner-btn" onclick="handleBannerClick('${banner.buttonLink || '#'}')">${banner.buttonText}</button>` : ''}
+                        </div>
+                    </div>
+                `;
+            });
+            
+            html += `
+                <div class="slider-dots">
+                    ${banners.map((_, index) => `<span class="dot ${index === 0 ? 'active' : ''}" onclick="goToSlide(${index})"></span>`).join('')}
+                </div>
+            `;
+            
+            slider.innerHTML = html;
+            
+            // Start auto-slide
+            startBannerAutoSlide(banners.length);
+        }
+
+        // Banner auto-slide
+        let currentBannerIndex = 0;
+        let bannerInterval;
+
+        function startBannerAutoSlide(bannerCount) {
+            if (bannerInterval) {
+                clearInterval(bannerInterval);
+            }
+            
+            bannerInterval = setInterval(() => {
+                currentBannerIndex = (currentBannerIndex + 1) % bannerCount;
+                goToSlide(currentBannerIndex);
+            }, 5000);
+        }
+
+        window.goToSlide = function(index) {
+            currentBannerIndex = index;
+            const slides = document.querySelectorAll('.banner-slide');
+            const dots = document.querySelectorAll('.dot');
+            
+            slides.forEach((slide, i) => {
+                if (i === index) {
+                    slide.classList.add('active');
+                } else {
+                    slide.classList.remove('active');
+                }
+            });
+            
+            dots.forEach((dot, i) => {
+                if (i === index) {
+                    dot.classList.add('active');
+                } else {
+                    dot.classList.remove('active');
+                }
+            });
+        };
+
+        window.handleBannerClick = function(link) {
+            if (link && link !== '#') {
+                window.location.href = link;
+            }
+        };
+
+        // Load popular courses
+        async function loadPopularCourses() {
+            try {
+                const coursesRef = collection(db, 'courses');
+                const q = query(coursesRef, orderBy('enrolledCount', 'desc'), limit(4));
+                const querySnapshot = await getDocs(q);
+                
+                const courses = [];
+                querySnapshot.forEach((doc) => {
+                    courses.push({ id: doc.id, ...doc.data() });
+                });
+                
+                renderCourses(courses, 'popularCourses');
+            } catch (error) {
+                console.error('Error loading popular courses:', error);
+            }
+        }
+
+        // Render courses
+        function renderCourses(courses, elementId) {
+            const container = document.getElementById(elementId);
+            if (!courses.length) {
+                container.innerHTML = '<div style="text-align: center; padding: 2rem;">No courses available</div>';
+                return;
+            }
+            
+            let html = '';
+            courses.forEach(course => {
+                html += `
+                    <div class="card" onclick="viewCourse('${course.id}')">
+                        <img src="${course.thumbnail || 'https://via.placeholder.com/300x180'}" alt="${course.title}" class="card-image">
+                        <div class="card-content">
+                            <h3 class="card-title">${course.title}</h3>
+                            <p class="card-description">${course.description || ''}</p>
+                            <div class="card-meta">
+                                <span><i class="fas fa-users"></i> ${course.enrolledCount || 0} students</span>
+                                <span><i class="fas fa-book"></i> ${course.subjectCount || 0} subjects</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            container.innerHTML = html;
+        }
+
+        // View course
+        window.viewCourse = async function(courseId) {
+            try {
+                const courseRef = doc(db, 'courses', courseId);
+                const courseDoc = await getDoc(courseRef);
+                
+                if (courseDoc.exists()) {
+                    currentCourse = { id: courseDoc.id, ...courseDoc.data() };
+                    await loadCourseDetail();
+                    showSection('courseDetail');
+                }
+            } catch (error) {
+                console.error('Error viewing course:', error);
+            }
+        };
+
+        // Load course detail
+        async function loadCourseDetail() {
+            if (!currentCourse) return;
+            
+            const container = document.getElementById('courseDetailContent');
+            
+            // Load subjects
+            const subjectsRef = collection(db, 'subjects');
+            const q = query(subjectsRef, where('courseId', '==', currentCourse.id));
+            const querySnapshot = await getDocs(q);
+            
+            const subjects = [];
+            querySnapshot.forEach((doc) => {
+                subjects.push({ id: doc.id, ...doc.data() });
+            });
+            
+            let html = `
+                <div style="margin-bottom: 2rem;">
+                    <img src="${currentCourse.thumbnail || 'https://via.placeholder.com/1200x400'}" alt="${currentCourse.title}" style="width: 100%; max-height: 400px; object-fit: cover; border-radius: 12px;">
+                </div>
+                <h1>${currentCourse.title}</h1>
+                <p style="margin-bottom: 2rem;">${currentCourse.description || ''}</p>
+                
+                <h2>Subjects</h2>
+                <div class="card-grid">
+            `;
+            
+            subjects.forEach(subject => {
+                html += `
+                    <div class="card" onclick="viewSubject('${subject.id}')">
+                        <div class="card-content">
+                            <h3 class="card-title">${subject.name}</h3>
+                            <p class="card-description">${subject.description || ''}</p>
+                            <div class="card-meta">
+                                <span><i class="fas fa-video"></i> ${subject.videoCount || 0} videos</span>
+                                <span><i class="fas fa-file-pdf"></i> ${subject.pdfCount || 0} PDFs</span>
+                                <span><i class="fas fa-question-circle"></i> ${subject.testCount || 0} tests</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            html += '</div>';
+            
+            // Enroll button if not enrolled and user is logged in
+            if (currentUser && !isAdmin) {
+                const isEnrolled = await checkEnrollment(currentCourse.id);
+                if (!isEnrolled) {
+                    html += `
+                        <div style="margin-top: 2rem; text-align: center;">
+                            <button class="btn btn-primary" onclick="enrollCourse('${currentCourse.id}')" style="padding: 1rem 3rem;">
+                                Enroll Now
+                            </button>
+                        </div>
+                    `;
+                }
+            }
+            
+            container.innerHTML = html;
+        }
+
+        // Check enrollment
+        async function checkEnrollment(courseId) {
+            if (!currentUser) return false;
+            
+            try {
+                const studentRef = doc(db, 'students', currentUser.uid);
+                const studentDoc = await getDoc(studentRef);
+                
+                if (studentDoc.exists()) {
+                    const enrolledCourses = studentDoc.data().enrolledCourses || [];
+                    return enrolledCourses.includes(courseId);
+                }
+            } catch (error) {
+                console.error('Error checking enrollment:', error);
+            }
+            
+            return false;
+        }
+
+        // Enroll in course
+        window.enrollCourse = async function(courseId) {
+            if (!currentUser) {
+                alert('Please login to enroll');
+                return;
+            }
+            
+            try {
+                const studentRef = doc(db, 'students', currentUser.uid);
+                const studentDoc = await getDoc(studentRef);
+                
+                if (studentDoc.exists()) {
+                    const enrolledCourses = studentDoc.data().enrolledCourses || [];
+                    if (!enrolledCourses.includes(courseId)) {
+                        enrolledCourses.push(courseId);
+                        await updateDoc(studentRef, {
+                            enrolledCourses: enrolledCourses
+                        });
+                        
+                        // Update course enrolled count
+                        const courseRef = doc(db, 'courses', courseId);
+                        const courseDoc = await getDoc(courseRef);
+                        if (courseDoc.exists()) {
+                            const currentCount = courseDoc.data().enrolledCount || 0;
+                            await updateDoc(courseRef, {
+                                enrolledCount: currentCount + 1
+                            });
+                        }
+                        
+                        alert('Successfully enrolled in course!');
+                        loadCourseDetail();
+                    }
+                }
+            } catch (error) {
+                console.error('Error enrolling in course:', error);
+                alert('Failed to enroll. Please try again.');
+            }
+        };
+
+        // View subject
+        window.viewSubject = async function(subjectId) {
+            try {
+                const subjectRef = doc(db, 'subjects', subjectId);
+                const subjectDoc = await getDoc(subjectRef);
+                
+                if (subjectDoc.exists()) {
+                    currentSubject = { id: subjectDoc.id, ...subjectDoc.data() };
+                    await loadSubjectDetail();
+                    showSection('subjectDetail');
+                }
+            } catch (error) {
+                console.error('Error viewing subject:', error);
+            }
+        };
+
+        // Load subject detail
+        async function loadSubjectDetail() {
+            if (!currentSubject) return;
+            
+            const container = document.getElementById('subjectDetailContent');
+            
+            // Check if user is enrolled
+            if (!isAdmin && currentUser) {
+                const isEnrolled = await checkEnrollment(currentSubject.courseId);
+                if (!isEnrolled) {
+                    container.innerHTML = '<div style="text-align: center; padding: 3rem;"><h2>Please enroll in the course first</h2><button class="btn btn-primary" onclick="goBack()" style="margin-top: 1rem;">Go Back</button></div>';
+                    return;
+                }
+            }
+            
+            // Load chapters
+            const chaptersRef = collection(db, 'chapters');
+            const q = query(chaptersRef, where('subjectId', '==', currentSubject.id), orderBy('order', 'asc'));
+            const querySnapshot = await getDocs(q);
+            
+            const chapters = [];
+            querySnapshot.forEach((doc) => {
+                chapters.push({ id: doc.id, ...doc.data() });
+            });
+            
+            let html = `
+                <h1>${currentSubject.name}</h1>
+                <p style="margin-bottom: 2rem;">${currentSubject.description || ''}</p>
+                
+                <h2>Chapters</h2>
+                <div class="card-grid">
+            `;
+            
+            chapters.forEach(chapter => {
+                html += `
+                    <div class="card" onclick="viewChapter('${chapter.id}')">
+                        <div class="card-content">
+                            <h3 class="card-title">${chapter.title}</h3>
+                            <p class="card-description">${chapter.description || ''}</p>
+                            <div class="card-meta">
+                                <span><i class="fas fa-video"></i> ${chapter.videoCount || 0} videos</span>
+                                <span><i class="fas fa-file-pdf"></i> ${chapter.pdfCount || 0} PDFs</span>
+                                <span><i class="fas fa-question-circle"></i> ${chapter.testCount || 0} tests</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            html += '</div>';
+            container.innerHTML = html;
+        }
+
+        // View chapter
+        window.viewChapter = async function(chapterId) {
+            try {
+                const chapterRef = doc(db, 'chapters', chapterId);
+                const chapterDoc = await getDoc(chapterRef);
+                
+                if (chapterDoc.exists()) {
+                    currentChapter = { id: chapterDoc.id, ...chapterDoc.data() };
+                    await loadChapterDetail();
+                    showSection('chapterDetail');
+                }
+            } catch (error) {
+                console.error('Error viewing chapter:', error);
+            }
+        };
+
+        // Load chapter detail
+        async function loadChapterDetail() {
+            if (!currentChapter) return;
+            
+            document.getElementById('chapterTitle').textContent = currentChapter.title;
+            
+            // Load videos
+            const videosRef = collection(db, 'videos');
+            const videosQuery = query(videosRef, where('chapterId', '==', currentChapter.id), orderBy('order', 'asc'));
+            const videosSnapshot = await getDocs(videosQuery);
+            const videos = [];
+            videosSnapshot.forEach((doc) => {
+                videos.push({ id: doc.id, ...doc.data() });
+            });
+            
+            // Load PDFs
+            const pdfsRef = collection(db, 'pdfs');
+            const pdfsQuery = query(pdfsRef, where('chapterId', '==', currentChapter.id), orderBy('order', 'asc'));
+            const pdfsSnapshot = await getDocs(pdfsQuery);
+            const pdfs = [];
+            pdfsSnapshot.forEach((doc) => {
+                pdfs.push({ id: doc.id, ...doc.data() });
+            });
+            
+            // Load tests
+            const testsRef = collection(db, 'tests');
+            const testsQuery = query(testsRef, where('chapterId', '==', currentChapter.id));
+            const testsSnapshot = await getDocs(testsQuery);
+            const tests = [];
+            testsSnapshot.forEach((doc) => {
+                tests.push({ id: doc.id, ...doc.data() });
+            });
+            
+            // Render video player if videos exist
+            const videoContainer = document.getElementById('videoContainer');
+            if (videos.length > 0) {
+                videoContainer.innerHTML = `
+                    <video controls controlsList="nodownload" oncontextmenu="return false;">
+                        <source src="${videos[0].streamUrl}" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                    <h3 style="margin-top: 1rem;">${videos[0].title}</h3>
+                `;
+            } else {
+                videoContainer.innerHTML = '<div style="text-align: center; padding: 2rem;">No videos available</div>';
+            }
+            
+            // Render resources
+            const resourcesList = document.getElementById('resourcesList');
+            let resourcesHtml = '';
+            
+            if (videos.length > 0) {
+                resourcesHtml += '<h4>Videos</h4>';
+                videos.forEach(video => {
+                    resourcesHtml += `
+                        <div class="resource-item" onclick="playVideo('${video.streamUrl}', '${video.title}')">
+                            <i class="fas fa-video"></i>
+                            <div>
+                                <strong>${video.title}</strong>
+                            </div>
+                        </div>
+                    `;
+                });
+            }
+            
+            if (pdfs.length > 0) {
+                resourcesHtml += '<h4 style="margin-top: 1rem;">PDF Notes</h4>';
+                pdfs.forEach(pdf => {
+                    resourcesHtml += `
+                        <div class="resource-item" onclick="viewPDF('${pdf.fileUrl}')">
+                            <i class="fas fa-file-pdf"></i>
+                            <div>
+                                <strong>${pdf.title}</strong>
+                            </div>
+                        </div>
+                    `;
+                });
+            }
+            
+            if (tests.length > 0) {
+                resourcesHtml += '<h4 style="margin-top: 1rem;">Chapter Tests</h4>';
+                tests.forEach(test => {
+                    resourcesHtml += `
+                        <div class="resource-item" onclick="startTest('${test.id}')">
+                            <i class="fas fa-question-circle"></i>
+                            <div>
+                                <strong>${test.title}</strong>
+                                <p>${test.questions ? test.questions.length : 0} questions | ${test.duration || 30} minutes</p>
+                            </div>
+                        </div>
+                    `;
+                });
+            }
+            
+            resourcesList.innerHTML = resourcesHtml || '<p>No resources available</p>';
+        }
+
+        // Play video
+        window.playVideo = function(streamUrl, title) {
+            const videoContainer = document.getElementById('videoContainer');
+            videoContainer.innerHTML = `
+                <video controls controlsList="nodownload" oncontextmenu="return false;" autoplay>
+                    <source src="${streamUrl}" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+                <h3 style="margin-top: 1rem;">${title}</h3>
+            `;
+        };
+
+        // View PDF
+        window.viewPDF = function(fileUrl) {
+            window.open(fileUrl, '_blank');
+        };
+
+        // Start test
+        window.startTest = async function(testId) {
+            try {
+                const testRef = doc(db, 'tests', testId);
+                const testDoc = await getDoc(testRef);
+                
+                if (testDoc.exists()) {
+                    currentTest = { id: testDoc.id, ...testDoc.data() };
+                    
+                    // Parse questions
+                    quizQuestions = parseQuestions(currentTest.content || '');
+                    userAnswers = new Array(quizQuestions.length).fill(null);
+                    currentQuestionIndex = 0;
+                    timeLeft = (currentTest.duration || 30) * 60; // Convert to seconds
+                    
+                    showSection('testDetail');
+                    renderQuiz();
+                    startQuizTimer();
+                }
+            } catch (error) {
+                console.error('Error starting test:', error);
+            }
+        };
+
+        // Parse questions from text format
+        function parseQuestions(content) {
+            const questions = [];
+            const blocks = content.split('|Q|').filter(block => block.trim());
+            
+            blocks.forEach(block => {
+                const parts = block.split('|');
+                const question = parts[0].trim();
+                const options = [];
+                let answer = '';
+                
+                for (let i = 1; i < parts.length; i++) {
+                    const part = parts[i].trim();
+                    if (part.startsWith('A|')) {
+                        options.push({ label: 'A', text: part.substring(2).trim() });
+                    } else if (part.startsWith('B|')) {
+                        options.push({ label: 'B', text: part.substring(2).trim() });
+                    } else if (part.startsWith('C|')) {
+                        options.push({ label: 'C', text: part.substring(2).trim() });
+                    } else if (part.startsWith('D|')) {
+                        options.push({ label: 'D', text: part.substring(2).trim() });
+                    } else if (part.startsWith('ANS|')) {
+                        answer = part.substring(4).trim();
+                    }
+                }
+                
+                if (question && options.length === 4 && answer) {
+                    questions.push({
+                        question,
+                        options,
+                        answer
+                    });
+                }
+            });
+            
+            return questions;
+        }
+
+        // Render quiz
+        function renderQuiz() {
+            if (!quizQuestions.length) {
+                document.getElementById('quizContainer').innerHTML = '<div style="text-align: center; padding: 3rem;">No questions available</div>';
+                return;
+            }
+            
+            const question = quizQuestions[currentQuestionIndex];
+            const selectedAnswer = userAnswers[currentQuestionIndex];
+            
+            let optionsHtml = '';
+            question.options.forEach(option => {
+                optionsHtml += `
+                    <div class="option-item ${selectedAnswer === option.label ? 'selected' : ''}" onclick="selectAnswer('${option.label}')">
+                        <strong>${option.label}.</strong> ${option.text}
+                    </div>
+                `;
+            });
+            
+            const html = `
+                <div class="quiz-header">
+                    <div>
+                        <span class="question-number">Question ${currentQuestionIndex + 1} of ${quizQuestions.length}</span>
+                    </div>
+                    <div class="quiz-timer" id="quizTimer">${formatTime(timeLeft)}</div>
+                </div>
+                
+                <div class="question-text">${question.question}</div>
+                
+                <div class="options-list">
+                    ${optionsHtml}
+                </div>
+                
+                <div class="quiz-footer">
+                    <div class="quiz-navigation">
+                        ${currentQuestionIndex > 0 ? '<button class="btn" onclick="previousQuestion()">Previous</button>' : ''}
+                        ${currentQuestionIndex < quizQuestions.length - 1 ? 
+                            '<button class="btn btn-primary" onclick="nextQuestion()">Next</button>' : 
+                            '<button class="btn btn-success" onclick="submitQuiz()">Submit Test</button>'}
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('quizContainer').innerHTML = html;
+        }
+
+        // Format time
+        function formatTime(seconds) {
+            const minutes = Math.floor(seconds / 60);
+            const remainingSeconds = seconds % 60;
+            return `${minutes}:${remainingSeconds.toString().padStart(2, '0')}`;
+        }
+
+        // Start quiz timer
+        function startQuizTimer() {
+            if (quizTimer) {
+                clearInterval(quizTimer);
+            }
+            
+            quizTimer = setInterval(() => {
+                timeLeft--;
+                
+                const timerElement = document.getElementById('quizTimer');
+                if (timerElement) {
+                    timerElement.textContent = formatTime(timeLeft);
+                }
+                
+                if (timeLeft <= 0) {
+                    clearInterval(quizTimer);
+                    submitQuiz();
+                }
+            }, 1000);
+        }
+
+        // Select answer
+        window.selectAnswer = function(answer) {
+            userAnswers[currentQuestionIndex] = answer;
+            renderQuiz();
+        };
+
+        // Previous question
+        window.previousQuestion = function() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                renderQuiz();
+            }
+        };
+
+        // Next question
+        window.nextQuestion = function() {
+            if (currentQuestionIndex < quizQuestions.length - 1) {
+                currentQuestionIndex++;
+                renderQuiz();
+            }
+        };
+
+        // Submit quiz
+        window.submitQuiz = function() {
+            clearInterval(quizTimer);
+            
+            // Calculate score
+            let correct = 0;
+            quizQuestions.forEach((question, index) => {
+                if (userAnswers[index] === question.answer) {
+                    correct++;
+                }
+            });
+            
+            const percentage = (correct / quizQuestions.length) * 100;
+            
+            // Show results
+            let resultsHtml = `
+                <div class="quiz-container">
+                    <h2>Test Results</h2>
+                    <div style="text-align: center; margin: 2rem 0;">
+                        <div style="font-size: 3rem; font-weight: 700; color: var(--primary);">${percentage.toFixed(1)}%</div>
+                        <div>You got ${correct} out of ${quizQuestions.length} questions correct</div>
+                    </div>
+                    
+                    <h3>Review Answers</h3>
+            `;
+            
+            quizQuestions.forEach((question, index) => {
+                const userAnswer = userAnswers[index];
+                const isCorrect = userAnswer === question.answer;
+                
+                resultsHtml += `
+                    <div style="margin-bottom: 2rem; padding: 1rem; border: 1px solid var(--border); border-radius: 8px;">
+                        <p><strong>Q${index + 1}:</strong> ${question.question}</p>
+                        <div style="margin-left: 1rem;">
+                            ${question.options.map(opt => `
+                                <div style="color: ${opt.label === question.answer ? 'var(--success)' : (opt.label === userAnswer && opt.label !== question.answer ? 'var(--danger)' : 'inherit')};">
+                                    ${opt.label}. ${opt.text}
+                                    ${opt.label === question.answer ? ' ✓' : ''}
+                                    ${opt.label === userAnswer && opt.label !== question.answer ? ' ✗' : ''}
+                                </div>
+                            `).join('')}
+                        </div>
+                        <p style="margin-top: 0.5rem;">
+                            <strong>Your answer:</strong> ${userAnswer || 'Not answered'}
+                            ${isCorrect ? '<span style="color: var(--success);"> ✓ Correct</span>' : '<span style="color: var(--danger);"> ✗ Incorrect</span>'}
+                        </p>
+                    </div>
+                `;
+            });
+            
+            resultsHtml += `
+                <div style="text-align: center;">
+                    <button class="btn btn-primary" onclick="showSection('mock-tests')">Back to Tests</button>
+                </div>
+            </div>
+            `;
+            
+            document.getElementById('quizContainer').innerHTML = resultsHtml;
+        };
+
+        // Load current affairs preview
+        async function loadCurrentAffairsPreview() {
+            try {
+                const caRef = collection(db, 'current_affairs');
+                const q = query(caRef, orderBy('date', 'desc'), limit(3));
+                const querySnapshot = await getDocs(q);
+                
+                const affairs = [];
+                querySnapshot.forEach((doc) => {
+                    affairs.push({ id: doc.id, ...doc.data() });
+                });
+                
+                renderCurrentAffairs(affairs, 'currentAffairsPreview');
+            } catch (error) {
+                console.error('Error loading current affairs preview:', error);
+            }
+        }
+
+        // Load all current affairs
+        async function loadCurrentAffairsPage() {
+            try {
+                const caRef = collection(db, 'current_affairs');
+                const q = query(caRef, orderBy('date', 'desc'));
+                const querySnapshot = await getDocs(q);
+                
+                const affairs = [];
+                querySnapshot.forEach((doc) => {
+                    affairs.push({ id: doc.id, ...doc.data() });
+                });
+                
+                renderCurrentAffairs(affairs, 'allCurrentAffairs');
+            } catch (error) {
+                console.error('Error loading current affairs:', error);
+            }
+        }
+
+        // Render current affairs
+        function renderCurrentAffairs(affairs, elementId) {
+            const container = document.getElementById(elementId);
+            if (!affairs.length) {
+                container.innerHTML = '<div style="text-align: center; padding: 2rem;">No current affairs available</div>';
+                return;
+            }
+            
+            let html = '';
+            affairs.forEach(item => {
+                const date = item.date ? new Date(item.date.toDate()).toLocaleDateString() : 'No date';
+                
+                html += `
+                    <div class="news-card">
+                        <div class="news-date">${date}</div>
+                        <div class="news-content">
+                            <h3 class="news-title">${item.title}</h3>
+                            <p class="news-description">${item.description || ''}</p>
+                            <a href="#" class="read-more" onclick="viewCurrentAffair('${item.id}')">Read More →</a>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            container.innerHTML = html;
+        }
+
+        // View current affair
+        window.viewCurrentAffair = function(id) {
+            // Implement view full current affair
+            console.log('View current affair:', id);
+        };
+
+        // Load mock tests preview
+        async function loadMockTestsPreview() {
+            try {
+                const testsRef = collection(db, 'tests');
+                const q = query(testsRef, where('isMockTest', '==', true), limit(3));
+                const querySnapshot = await getDocs(q);
+                
+                const tests = [];
+                querySnapshot.forEach((doc) => {
+                    tests.push({ id: doc.id, ...doc.data() });
+                });
+                
+                renderMockTests(tests, 'mockTestsPreview');
+            } catch (error) {
+                console.error('Error loading mock tests preview:', error);
+            }
+        }
+
+        // Load all mock tests
+        async function loadMockTestsPage() {
+            try {
+                const testsRef = collection(db, 'tests');
+                const q = query(testsRef, where('isMockTest', '==', true));
+                const querySnapshot = await getDocs(q);
+                
+                const tests = [];
+                querySnapshot.forEach((doc) => {
+                    tests.push({ id: doc.id, ...doc.data() });
+                });
+                
+                renderMockTests(tests, 'allMockTests');
+            } catch (error) {
+                console.error('Error loading mock tests:', error);
+            }
+        }
+
+        // Render mock tests
+        function renderMockTests(tests, elementId) {
+            const container = document.getElementById(elementId);
+            if (!tests.length) {
+                container.innerHTML = '<div style="text-align: center; padding: 2rem;">No mock tests available</div>';
+                return;
+            }
+            
+            let html = '';
+            tests.forEach(test => {
+                html += `
+                    <div class="card">
+                        <div class="card-content">
+                            <h3 class="card-title">${test.title}</h3>
+                            <p class="card-description">${test.description || ''}</p>
+                            <div class="test-meta">
+                                <span><i class="fas fa-question-circle"></i> ${test.questionCount || 0} questions</span>
+                                <span><i class="fas fa-clock"></i> ${test.duration || 30} minutes</span>
+                                <span><i class="fas fa-trophy"></i> ${test.attempts || 0} attempts</span>
+                            </div>
+                            <button class="start-test-btn" onclick="startTest('${test.id}')">
+                                Start Test
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            container.innerHTML = html;
+        }
+
+        // Load my learning page
+        async function loadMyLearningPage() {
+            if (!currentUser) {
+                document.getElementById('enrolledCourses').innerHTML = '<div style="text-align: center; padding: 3rem;">Please login to view your learning</div>';
+                return;
+            }
+            
+            try {
+                const studentRef = doc(db, 'students', currentUser.uid);
+                const studentDoc = await getDoc(studentRef);
+                
+                if (studentDoc.exists()) {
+                    const enrolledCourseIds = studentDoc.data().enrolledCourses || [];
+                    
+                    if (enrolledCourseIds.length === 0) {
+                        document.getElementById('enrolledCourses').innerHTML = '<div style="text-align: center; padding: 3rem;">You haven\'t enrolled in any courses yet</div>';
+                        return;
+                    }
+                    
+                    const courses = [];
+                    for (const courseId of enrolledCourseIds) {
+                        const courseRef = doc(db, 'courses', courseId);
+                        const courseDoc = await getDoc(courseRef);
+                        if (courseDoc.exists()) {
+                            courses.push({ id: courseDoc.id, ...courseDoc.data() });
+                        }
+                    }
+                    
+                    renderCourses(courses, 'enrolledCourses');
+                }
+            } catch (error) {
+                console.error('Error loading my learning:', error);
+            }
+        }
+
+        // Load admin page
+        async function loadAdminPage() {
+            if (!isAdmin) return;
+            
+            try {
+                // Load stats
+                await loadAdminStats();
+                
+                // Show default tab
+                showAdminTab('courses');
+            } catch (error) {
+                console.error('Error loading admin page:', error);
+            }
+        }
+
+        // Load admin stats
+        async function loadAdminStats() {
+            try {
+                // Get total students
+                const studentsRef = collection(db, 'students');
+                const studentsSnapshot = await getDocs(studentsRef);
+                const totalStudents = studentsSnapshot.size;
+                
+                // Get total courses
+                const coursesRef = collection(db, 'courses');
+                const coursesSnapshot = await getDocs(coursesRef);
+                const totalCourses = coursesSnapshot.size;
+                
+                // Get total enrollments
+                let totalEnrollments = 0;
+                studentsSnapshot.forEach(doc => {
+                    const data = doc.data();
+                    totalEnrollments += (data.enrolledCourses || []).length;
+                });
+                
+                // Get recent students
+                const recentStudents = [];
+                const q = query(studentsRef, orderBy('joinDate', 'desc'), limit(5));
+                const recentSnapshot = await getDocs(q);
+                recentSnapshot.forEach(doc => {
+                    recentStudents.push({ id: doc.id, ...doc.data() });
+                });
+                
+                const statsHtml = `
+                    <div class="stat-card">
+                        <div class="stat-number">${totalStudents}</div>
+                        <div class="stat-label">Total Students</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">${totalCourses}</div>
+                        <div class="stat-label">Total Courses</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">${totalEnrollments}</div>
+                        <div class="stat-label">Total Enrollments</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">${recentStudents.length}</div>
+                        <div class="stat-label">Recent Students</div>
+                    </div>
+                `;
+                
+                document.getElementById('adminStats').innerHTML = statsHtml;
+                
+                // Show recent students
+                let recentHtml = '<h3>Recent Students</h3><div class="card-grid">';
+                recentStudents.forEach(student => {
+                    const joinDate = student.joinDate ? new Date(student.joinDate.toDate()).toLocaleDateString() : 'N/A';
+                    recentHtml += `
+                        <div class="card">
+                            <div class="card-content">
+                                <h4>${student.name || 'No name'}</h4>
+                                <p>${student.email}</p>
+                                <p>Joined: ${joinDate}</p>
+                                <p>Enrolled in: ${(student.enrolledCourses || []).length} courses</p>
+                            </div>
+                        </div>
+                    `;
+                });
+                recentHtml += '</div>';
+                
+                // Append to stats
+                document.getElementById('adminStats').innerHTML += recentHtml;
+            } catch (error) {
+                console.error('Error loading admin stats:', error);
+            }
+        }
+
+        // Show admin tab
+        window.showAdminTab = function(tab) {
+            const adminContent = document.getElementById('adminContent');
+            
+            switch(tab) {
+                case 'courses':
+                    adminContent.innerHTML = `
+                        <div class="form-container">
+                            <h2>Add New Course</h2>
+                            <form onsubmit="addCourse(event)">
+                                <div class="form-group">
+                                    <label class="form-label">Course Title</label>
+                                    <input type="text" class="form-input" id="courseTitle" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Description</label>
+                                    <textarea class="form-textarea" id="courseDescription" rows="4"></textarea>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Thumbnail URL</label>
+                                    <input type="url" class="form-input" id="courseThumbnail">
+                                </div>
+                                <button type="submit" class="btn btn-primary">Add Course</button>
+                            </form>
+                        </div>
+                        
+                        <h2>Existing Courses</h2>
+                        <div id="coursesList"></div>
+                    `;
+                    loadCoursesList();
+                    break;
+                    
+                case 'students':
+                    adminContent.innerHTML = `
+                        <h2>All Students</h2>
+                        <div id="studentsList"></div>
+                    `;
+                    loadStudentsList();
+                    break;
+                    
+                case 'current-affairs':
+                    adminContent.innerHTML = `
+                        <div class="form-container">
+                            <h2>Add Current Affairs</h2>
+                            <form onsubmit="addCurrentAffair(event)">
+                                <div class="form-group">
+                                    <label class="form-label">Title</label>
+                                    <input type="text" class="form-input" id="caTitle" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Description</label>
+                                    <textarea class="form-textarea" id="caDescription" rows="4"></textarea>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Date</label>
+                                    <input type="date" class="form-input" id="caDate" required>
+                                </div>
+                                <button type="submit" class="btn btn-primary">Add</button>
+                            </form>
+                        </div>
+                        
+                        <h2>Current Affairs List</h2>
+                        <div id="currentAffairsList"></div>
+                    `;
+                    loadCurrentAffairsList();
+                    break;
+                    
+                case 'banners':
+                    adminContent.innerHTML = `
+                        <div class="form-container">
+                            <h2>Add Banner</h2>
+                            <form onsubmit="addBanner(event)">
+                                <div class="form-group">
+                                    <label class="form-label">Banner Title</label>
+                                    <input type="text" class="form-input" id="bannerTitle" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Subtitle</label>
+                                    <input type="text" class="form-input" id="bannerSubtitle">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Image URL</label>
+                                    <input type="url" class="form-input" id="bannerImage" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Button Text</label>
+                                    <input type="text" class="form-input" id="bannerButtonText">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Button Link</label>
+                                    <input type="text" class="form-input" id="bannerButtonLink">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Order</label>
+                                    <input type="number" class="form-input" id="bannerOrder" value="0">
+                                </div>
+                                <button type="submit" class="btn btn-primary">Add Banner</button>
+                            </form>
+                        </div>
+                        
+                        <h2>Existing Banners</h2>
+                        <div id="bannersList"></div>
+                    `;
+                    loadBannersList();
+                    break;
+                    
+                case 'tests':
+                    adminContent.innerHTML = `
+                        <div class="form-container">
+                            <h2>Add Test</h2>
+                            <form onsubmit="addTest(event)">
+                                <div class="form-group">
+                                    <label class="form-label">Test Title</label>
+                                    <input type="text" class="form-input" id="testTitle" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Description</label>
+                                    <textarea class="form-textarea" id="testDescription" rows="4"></textarea>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Duration (minutes)</label>
+                                    <input type="number" class="form-input" id="testDuration" value="30">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-checkbox">
+                                        <input type="checkbox" id="testIsMock"> Is Mock Test
+                                    </label>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Chapter ID (for chapter tests)</label>
+                                    <input type="text" class="form-input" id="testChapterId">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Test Content (using |Q| |A| |B| |C| |D| |ANS| format)</label>
+                                    <textarea class="form-textarea" id="testContent" rows="10" placeholder="|Q| Question text |A| Option A |B| Option B |C| Option C |D| Option D |ANS| A"></textarea>
+                                </div>
+                                <button type="submit" class="btn btn-primary">Add Test</button>
+                            </form>
+                        </div>
+                        
+                        <h2>Existing Tests</h2>
+                        <div id="testsList"></div>
+                    `;
+                    loadTestsList();
+                    break;
+            }
+        };
+
+        // Add course
+        window.addCourse = async function(event) {
+            event.preventDefault();
+            
+            try {
+                const courseData = {
+                    title: document.getElementById('courseTitle').value,
+                    description: document.getElementById('courseDescription').value,
+                    thumbnail: document.getElementById('courseThumbnail').value || 'https://via.placeholder.com/300x180',
+                    enrolledCount: 0,
+                    subjectCount: 0,
+                    createdAt: serverTimestamp()
+                };
+                
+                const docRef = await addDoc(collection(db, 'courses'), courseData);
+                alert('Course added successfully!');
+                event.target.reset();
+                loadCoursesList();
+            } catch (error) {
+                console.error('Error adding course:', error);
+                alert('Failed to add course');
+            }
+        };
+
+        // Load courses list
+        async function loadCoursesList() {
+            try {
+                const querySnapshot = await getDocs(collection(db, 'courses'));
+                const courses = [];
+                querySnapshot.forEach((doc) => {
+                    courses.push({ id: doc.id, ...doc.data() });
+                });
+                
+                let html = '<div class="card-grid">';
+                courses.forEach(course => {
+                    html += `
+                        <div class="card">
+                            <img src="${course.thumbnail}" class="card-image">
+                            <div class="card-content">
+                                <h3>${course.title}</h3>
+                                <p>${course.description || ''}</p>
+                                <div style="display: flex; gap: 0.5rem; margin-top: 1rem;">
+                                    <button class="btn btn-primary" onclick="addSubject('${course.id}')">Add Subject</button>
+                                    <button class="btn btn-danger" onclick="deleteCourse('${course.id}')">Delete</button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+                html += '</div>';
+                
+                document.getElementById('coursesList').innerHTML = html;
+            } catch (error) {
+                console.error('Error loading courses:', error);
+            }
+        };
+
+        // Add subject
+        window.addSubject = function(courseId) {
+            const subjectName = prompt('Enter subject name:');
+            if (subjectName) {
+                // Implement add subject
+                console.log('Add subject:', courseId, subjectName);
+            }
+        };
+
+        // Delete course
+        window.deleteCourse = async function(courseId) {
+            if (confirm('Are you sure you want to delete this course?')) {
+                try {
+                    await deleteDoc(doc(db, 'courses', courseId));
+                    alert('Course deleted successfully');
+                    loadCoursesList();
+                } catch (error) {
+                    console.error('Error deleting course:', error);
+                    alert('Failed to delete course');
+                }
+            }
+        };
+
+        // Add current affair
+        window.addCurrentAffair = async function(event) {
+            event.preventDefault();
+            
+            try {
+                const caData = {
+                    title: document.getElementById('caTitle').value,
+                    description: document.getElementById('caDescription').value,
+                    date: Timestamp.fromDate(new Date(document.getElementById('caDate').value)),
+                    createdAt: serverTimestamp()
+                };
+                
+                const docRef = await addDoc(collection(db, 'current_affairs'), caData);
+                alert('Current affairs added successfully!');
+                event.target.reset();
+                loadCurrentAffairsList();
+            } catch (error) {
+                console.error('Error adding current affairs:', error);
+                alert('Failed to add current affairs');
+            }
+        };
+
+        // Load current affairs list
+        async function loadCurrentAffairsList() {
+            try {
+                const querySnapshot = await getDocs(collection(db, 'current_affairs'));
+                const affairs = [];
+                querySnapshot.forEach((doc) => {
+                    affairs.push({ id: doc.id, ...doc.data() });
+                });
+                
+                let html = '<div class="card-grid">';
+                affairs.forEach(item => {
+                    const date = item.date ? new Date(item.date.toDate()).toLocaleDateString() : 'N/A';
+                    html += `
+                        <div class="card">
+                            <div class="card-content">
+                                <h3>${item.title}</h3>
+                                <p>${item.description || ''}</p>
+                                <p>Date: ${date}</p>
+                                <button class="btn btn-danger" onclick="deleteCurrentAffair('${item.id}')">Delete</button>
+                            </div>
+                        </div>
+                    `;
+                });
+                html += '</div>';
+                
+                document.getElementById('currentAffairsList').innerHTML = html;
+            } catch (error) {
+                console.error('Error loading current affairs:', error);
+            }
+        };
+
+        // Delete current affair
+        window.deleteCurrentAffair = async function(id) {
+            if (confirm('Are you sure you want to delete this item?')) {
+                try {
+                    await deleteDoc(doc(db, 'current_affairs', id));
+                    alert('Deleted successfully');
+                    loadCurrentAffairsList();
+                } catch (error) {
+                    console.error('Error deleting:', error);
+                    alert('Failed to delete');
+                }
+            }
+        };
+
+        // Add banner
+        window.addBanner = async function(event) {
+            event.preventDefault();
+            
+            try {
+                const bannerData = {
+                    title: document.getElementById('bannerTitle').value,
+                    subtitle: document.getElementById('bannerSubtitle').value,
+                    imageUrl: document.getElementById('bannerImage').value,
+                    buttonText: document.getElementById('bannerButtonText').value,
+                    buttonLink: document.getElementById('bannerButtonLink').value,
+                    order: parseInt(document.getElementById('bannerOrder').value) || 0,
+                    createdAt: serverTimestamp()
+                };
+                
+                const docRef = await addDoc(collection(db, 'banners'), bannerData);
+                alert('Banner added successfully!');
+                event.target.reset();
+                loadBannersList();
+            } catch (error) {
+                console.error('Error adding banner:', error);
+                alert('Failed to add banner');
+            }
+        };
+
+        // Load banners list
+        async function loadBannersList() {
+            try {
+                const q = query(collection(db, 'banners'), orderBy('order', 'asc'));
+                const querySnapshot = await getDocs(q);
+                const banners = [];
+                querySnapshot.forEach((doc) => {
+                    banners.push({ id: doc.id, ...doc.data() });
+                });
+                
+                let html = '<div class="card-grid">';
+                banners.forEach(banner => {
+                    html += `
+                        <div class="card">
+                            <img src="${banner.imageUrl}" class="card-image">
+                            <div class="card-content">
+                                <h3>${banner.title}</h3>
+                                <p>${banner.subtitle || ''}</p>
+                                <p>Order: ${banner.order}</p>
+                                <button class="btn btn-danger" onclick="deleteBanner('${banner.id}')">Delete</button>
+                            </div>
+                        </div>
+                    `;
+                });
+                html += '</div>';
+                
+                document.getElementById('bannersList').innerHTML = html;
+            } catch (error) {
+                console.error('Error loading banners:', error);
+            }
+        };
+
+        // Delete banner
+        window.deleteBanner = async function(id) {
+            if (confirm('Are you sure you want to delete this banner?')) {
+                try {
+                    await deleteDoc(doc(db, 'banners', id));
+                    alert('Banner deleted successfully');
+                    loadBannersList();
+                } catch (error) {
+                    console.error('Error deleting banner:', error);
+                    alert('Failed to delete banner');
+                }
+            }
+        };
+
+        // Load students list
+        async function loadStudentsList() {
+            try {
+                const querySnapshot = await getDocs(collection(db, 'students'));
+                const students = [];
+                querySnapshot.forEach((doc) => {
+                    students.push({ id: doc.id, ...doc.data() });
+                });
+                
+                let html = '<div class="card-grid">';
+                students.forEach(student => {
+                    const joinDate = student.joinDate ? new Date(student.joinDate.toDate()).toLocaleDateString() : 'N/A';
+                    const lastLogin = student.lastLogin ? new Date(student.lastLogin.toDate()).toLocaleDateString() : 'N/A';
+                    
+                    html += `
+                        <div class="card">
+                            <div class="card-content">
+                                <h3>${student.name || 'No name'}</h3>
+                                <p>Email: ${student.email}</p>
+                                <p>Joined: ${joinDate}</p>
+                                <p>Last Login: ${lastLogin}</p>
+                                <p>Enrolled Courses: ${(student.enrolledCourses || []).length}</p>
+                            </div>
+                        </div>
+                    `;
+                });
+                html += '</div>';
+                
+                document.getElementById('studentsList').innerHTML = html;
+            } catch (error) {
+                console.error('Error loading students:', error);
+            }
+        };
+
+        // Add test
+        window.addTest = async function(event) {
+            event.preventDefault();
+            
+            try {
+                const content = document.getElementById('testContent').value;
+                const questions = parseQuestions(content);
+                
+                const testData = {
+                    title: document.getElementById('testTitle').value,
+                    description: document.getElementById('testDescription').value,
+                    duration: parseInt(document.getElementById('testDuration').value) || 30,
+                    isMockTest: document.getElementById('testIsMock').checked,
+                    chapterId: document.getElementById('testChapterId').value || null,
+                    content: content,
+                    questionCount: questions.length,
+                    attempts: 0,
+                    createdAt: serverTimestamp()
+                };
+                
+                const docRef = await addDoc(collection(db, 'tests'), testData);
+                alert('Test added successfully!');
+                event.target.reset();
+                loadTestsList();
+            } catch (error) {
+                console.error('Error adding test:', error);
+                alert('Failed to add test');
+            }
+        };
+
+        // Load tests list
+        async function loadTestsList() {
+            try {
+                const querySnapshot = await getDocs(collection(db, 'tests'));
+                const tests = [];
+                querySnapshot.forEach((doc) => {
+                    tests.push({ id: doc.id, ...doc.data() });
+                });
+                
+                let html = '<div class="card-grid">';
+                tests.forEach(test => {
+                    html += `
+                        <div class="card">
+                            <div class="card-content">
+                                <h3>${test.title}</h3>
+                                <p>${test.description || ''}</p>
+                                <p>Questions: ${test.questionCount || 0}</p>
+                                <p>Duration: ${test.duration || 30} minutes</p>
+                                <p>Type: ${test.isMockTest ? 'Mock Test' : 'Chapter Test'}</p>
+                                <button class="btn btn-danger" onclick="deleteTest('${test.id}')">Delete</button>
+                            </div>
+                        </div>
+                    `;
+                });
+                html += '</div>';
+                
+                document.getElementById('testsList').innerHTML = html;
+            } catch (error) {
+                console.error('Error loading tests:', error);
+            }
+        };
+
+        // Delete test
+        window.deleteTest = async function(id) {
+            if (confirm('Are you sure you want to delete this test?')) {
+                try {
+                    await deleteDoc(doc(db, 'tests', id));
+                    alert('Test deleted successfully');
+                    loadTestsList();
+                } catch (error) {
+                    console.error('Error deleting test:', error);
+                    alert('Failed to delete test');
+                }
+            }
+        };
+
+        // Export functions for global use
+        window.showSection = showSection;
+        window.goBack = goBack;
+        window.handleGoogleLogin = handleGoogleLogin;
+        window.handleLogout = handleLogout;
+        window.viewCourse = viewCourse;
+        window.viewSubject = viewSubject;
+        window.viewChapter = viewChapter;
+        window.playVideo = playVideo;
+        window.viewPDF = viewPDF;
+        window.startTest = startTest;
+        window.selectAnswer = selectAnswer;
+        window.previousQuestion = previousQuestion;
+        window.nextQuestion = nextQuestion;
+        window.submitQuiz = submitQuiz;
+        window.viewCurrentAffair = viewCurrentAffair;
+        window.enrollCourse = enrollCourse;
+        window.showAdminTab = showAdminTab;
+        window.addCourse = addCourse;
+        window.addCurrentAffair = addCurrentAffair;
+        window.addBanner = addBanner;
+        window.addTest = addTest;
+        window.deleteCourse = deleteCourse;
+        window.deleteCurrentAffair = deleteCurrentAffair;
+        window.deleteBanner = deleteBanner;
+        window.deleteTest = deleteTest;
+        window.addSubject = addSubject;
+        window.goToSlide = goToSlide;
+        window.handleBannerClick = handleBannerClick;
+
+        // Initialize
+        initApp();
+    </script>
+</body>
+</html>
